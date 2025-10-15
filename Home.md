@@ -12,3 +12,4 @@ przeglad literatury, cel zakres
 
 jakis uzyteczny interfejs, ma byc przede wszystkim uzyteczny 
 
+[Architektura](Architecture)
