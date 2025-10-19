@@ -23,6 +23,10 @@ graph TD
     %% Execution Layer
     TradeExecutor[Trade Executor]
     RiskManager[Risk Manager]
+    subgraph ExecutionService[Execution Service]
+        TradeExecutor[Trade Executor]
+        RiskManager[Risk Manager]
+    end
 
     %% Client Layer
     Dashboard[Dashboard<br/>WebSocket]
