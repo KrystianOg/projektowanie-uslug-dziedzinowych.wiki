@@ -2,7 +2,7 @@
 graph TD
     %% Data Sources
     Alpaca[Alpaca API]
-    Twitter[Twitter/Reddit APIs]
+    Twitter[Social Media/News APIs]
 
     %% Ingestion Layer
     FinanceWorker[Finance Worker]
@@ -27,6 +27,8 @@ graph TD
     %% Client Layer
     Dashboard[Dashboard<br/>WebSocket]
 
+    %% API Gateway
+    APIGateway
 
     %% Connections
     Alpaca --> |stream| FinanceWorker
@@ -38,8 +40,10 @@ graph TD
 
     TradeExecutor --> RiskManager --> Alpaca & Postgres
 
-    Redis -.-> |Pub/Sub| Dashboard
-    Postgres -.-> |Query| Dashboard
+    Redis -.-> |Pub/Sub| APIGateway
+    Postgres -.-> |Query| APIGateway
+
+    APIGateway -.-> |Pub/Sub| Dashboard
 
     Dashboard -.-> |Manual Actions| TradeExecutor
 
