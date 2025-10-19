@@ -35,9 +35,10 @@ graph TD
     APIGateway
 
     %% Connections
-    Alpaca --> |stream| FinanceWorker
     Twitter --> |stream| SocialWorker
-    FinanceWorker & SocialWorker --> RawQueue
+    Alpaca --> |stream| FinanceWorker
+
+    SocialWorker & FinanceWorker --> RawQueue
     RawQueue --> MLProcessor --> SignalQueue
 
     SignalQueue --> TradeExecutor & TimescaleDB & Redis
@@ -49,6 +50,5 @@ graph TD
 
     APIGateway -.-> |Pub/Sub| Dashboard
 
-    Dashboard -.-> |Manual Actions| TradeExecutor
-
+    Dashboard -.-> |Manual Actions| APIGateway -.-> Alpaca
 ```
