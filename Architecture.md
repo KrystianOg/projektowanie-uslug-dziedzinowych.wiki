@@ -41,14 +41,14 @@ graph TD
     SocialWorker & FinanceWorker --> RawQueue
     RawQueue --> MLProcessor --> SignalQueue
 
-    SignalQueue --> TradeExecutor & TimescaleDB & Redis
+    SignalQueue --> RiskManager & TimescaleDB & Redis
 
-    TradeExecutor --> RiskManager --> Alpaca & Postgres
+    RiskManager --> TradeExecutor --> Alpaca & Postgres
 
     Redis -.-> |Pub/Sub| APIGateway
     Postgres -.-> |Query| APIGateway
 
     APIGateway -.-> |Pub/Sub| Dashboard
 
-    Dashboard -.-> |Manual Actions| APIGateway -.-> Alpaca
+    Dashboard -.-> |Manual Actions| APIGateway -.-> TradeExecutor
 ```
