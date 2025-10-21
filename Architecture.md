@@ -29,7 +29,7 @@ graph TD
     end
 
     %% Client Layer
-    Dashboard[Dashboard<br/>WebSocket]
+    Dashboard[Real-time Dashboard]
 
     %% API Gateway
     APIGateway
