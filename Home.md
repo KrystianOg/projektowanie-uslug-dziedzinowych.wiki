@@ -16,4 +16,4 @@ jakis uzyteczny interfejs, ma byc przede wszystkim uzyteczny
 
 ## Zajecia 12.01.2026
 
-diagramy klas, przeplyw danych, cos tam
+diagramy klas, przeplyw danych, opisac pod punktami, opisac diagramy, teez np dlazego dane j
