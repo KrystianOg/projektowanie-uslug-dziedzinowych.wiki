@@ -13,3 +13,7 @@ przeglad literatury, cel zakres
 jakis uzyteczny interfejs, ma byc przede wszystkim uzyteczny 
 
 [Architektura](Architecture)
+
+## Zajecia 12.01.2026
+
+diagramy klas, przeplyw danych, cos tam
