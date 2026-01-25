@@ -9,7 +9,7 @@ graph TD
     SocialWorker[Social Worker]
 
     %% Message Queue
-    RawQueue[Raw Data Queue<br/>Kafka/RabbitMQ]
+    RawQueue[Raw Data Queue<br/>RabbitMQ]
 
     %% Processing Layer
     MLProcessor[ML Signal Processor]
@@ -18,7 +18,8 @@ graph TD
     %% Storage Layer
     Redis[(Redis Cache<br/>Latest Signals)]
     Postgres[(PostgreSQL<br/>Trades/Config)]
-    TimescaleDB[(TimescaleDB<br/>Time-Series)]
+    Postgres2[(PostgreSQL<br/>Raw data)]
+    %% TimescaleDB[(TimescaleDB<br/>Time-Series)]
 
     %% Execution Layer
     TradeExecutor[Trade Executor]
@@ -40,8 +41,9 @@ graph TD
 
     SocialWorker & FinanceWorker --> RawQueue
     RawQueue --> MLProcessor --> SignalQueue
+    RawQueue --> Postgres2
 
-    SignalQueue --> RiskManager & TimescaleDB & Redis
+    SignalQueue --> RiskManager & Postgres & Redis
 
     RiskManager --> TradeExecutor --> Alpaca & Postgres
 
